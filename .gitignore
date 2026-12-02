@@ -1,0 +1,25 @@
+# =========================================================================
+# .gitignore - Reglas de seguridad y limpieza del repositorio
+# Qué hace: le dice a Git qué archivos y carpetas debe ignorar siempre.
+# Por qué se hace así: evita filtrar contraseñas/claves y subir archivos pesados.
+# =========================================================================
+
+# 1. SEGURIDAD (obligatorio): nunca subir contraseñas ni API keys
+.env
+
+# 2. ENTORNO VIRTUAL: pesa cientos de MB; cada persona crea el suyo
+venv/
+.venv/
+
+# 3. ARCHIVOS TEMPORALES DE PYTHON: se generan solos al ejecutar scripts .py
+__pycache__/
+*.pyc
+*.pyo
+
+# 4. TEMPORALES DE JUPYTER Y EXCEL: archivos basura que ensucian el historial
+.ipynb_checkpoints/
+~$*.xlsx
+
+# 5. ARCHIVOS OCULTOS DEL SISTEMA OPERATIVO
+Thumbs.db
+.DS_Store
