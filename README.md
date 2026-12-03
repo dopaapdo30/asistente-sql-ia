@@ -14,15 +14,28 @@ El proyecto incluye una **evaluación rigurosa de 15 preguntas de negocio** (fá
 
 ## Arquitectura y Flujo de Ejecución
 
-```mermaid
-flowchart TD
-    A["Pregunta en español (CLI)"] --> B["Lectura de esquema<br/>src/db.py"]
-    B --> C["Generación SQL con Gemini<br/>temperature=0.0 · src/llm.py"]
-    C --> D{"Validador estricto<br/>src/validator.py"}
-    D -- "Bloqueado (DDL/DML)" --> E["Error de seguridad"]
-    D -- "Solo SELECT / WITH" --> F["PostgreSQL solo lectura<br/>asistente_ia_ro"]
-    F --> G["Tope MAX_FILAS = 100<br/>src/main.py"]
-    G --> H["Tabla con Pandas"]
+```text
+  [ Pregunta en español (CLI) ]
+                │
+                ▼
+  [ Lectura dinámica del esquema (src/db.py) ]
+                │
+                ▼
+  [ Generación SQL con Gemini · temp=0.0 (src/llm.py) ]
+                │
+                ▼
+  < Capa 2: Validador estricto (src/validator.py) >
+         │                                │
+   DDL/DML o ';'                   Solo SELECT / WITH
+         │                                │
+         ▼                                ▼
+  [ Error de seguridad ]     [ Capa 3: PostgreSQL solo lectura (asistente_ia_ro) ]
+                                          │
+                                          ▼
+                             [ Capa 4: Tope MAX_FILAS = 100 (src/main.py) ]
+                                          │
+                                          ▼
+                             [ Tabla formateada con Pandas ]
 ```
 
 ### Seguridad: Defensa en Profundidad
