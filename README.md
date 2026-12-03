@@ -16,13 +16,13 @@ El proyecto incluye una **evaluación rigurosa de 15 preguntas de negocio** (fá
 
 ```mermaid
 flowchart TD
-    A[Pregunta en español en CLI] --> B[Lectura dinámica del esquema<br/>src/db.py]
-    B --> C[Generación SQL con Gemini<br/>temperature=0.0 · src/llm.py]
-    C --> D{Capa 2: Validador estricto<br/>src/validator.py}
-    D -- Bloqueado: DDL/DML o multisentencia --> E[Error de Seguridad controlado]
-    D -- Solo SELECT / WITH --> F[Capa 3: Rol PostgreSQL solo lectura<br/>asistente_ia_ro]
-    F --> G[Capa 4: Cursor de servidor<br/>MAX_FILAS = 100 · src/main.py]
-    G --> H[Tabla formateada con Pandas]
+    A["Pregunta en español (CLI)"] --> B["Lectura de esquema<br/>src/db.py"]
+    B --> C["Generación SQL con Gemini<br/>temperature=0.0 · src/llm.py"]
+    C --> D{"Validador estricto<br/>src/validator.py"}
+    D -- "Bloqueado (DDL/DML)" --> E["Error de seguridad"]
+    D -- "Solo SELECT / WITH" --> F["PostgreSQL solo lectura<br/>asistente_ia_ro"]
+    F --> G["Tope MAX_FILAS = 100<br/>src/main.py"]
+    G --> H["Tabla con Pandas"]
 ```
 
 ### Seguridad: Defensa en Profundidad
@@ -130,7 +130,7 @@ asistente-sql-ia/
 
 1. **Clonar el repositorio y crear el entorno virtual:**
    ```bash
-   git clone [https://github.com/dopaapdo30/asistente-sql-ia.git](https://github.com/dopaapdo30/asistente-sql-ia.git)
+   git clone https://github.com/dopaapdo30/asistente-sql-ia.git
    cd asistente-sql-ia
    python -m venv venv
    ```
